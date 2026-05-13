@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Failure Detail: {{ item.failure.failure_id }}</h1>
+  <p><strong>Test:</strong> {{ item.failure.test_name }}</p>
+  <p><strong>Status:</strong> {{ item.failure.status }}</p>
+  <p><strong>Duration:</strong> {{ item.failure.duration_seconds or 0 }} seconds</p>
+  <p><strong>Category:</strong> {{ item.classification.category }}</p>
+  <p><strong>Confidence:</strong> {{ item.classification.confidence }}</p>
+  <p><strong>Matched rules:</strong> {{ item.classification.matched_rules|join(', ') or 'none' }}</p>
+  <p>
+    <a href="{{ url_for('export_failure', analysis_id=report.analysis_id, failure_id=item.failure.failure_id) }}">Download Failure JSON</a>
+  </p>
+</section>
+
+<section class="card">
+  <h2>Traceback</h2>
+  <pre>{{ item.failure.traceback }}</pre>
+</section>
+
+<section class="card">
+  <h2>Captured Logs</h2>
+  <pre>{{ item.failure.captured_logs }}</pre>
+</section>
+
+<section class="card">
+  <a href="{{ url_for('results_page', analysis_id=report.analysis_id) }}">Back to Results</a>
+</section>
+{% endblock %}

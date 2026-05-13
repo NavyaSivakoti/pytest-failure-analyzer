@@ -1,0 +1,247 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>pytest report - selenium chaos</title>
+</head>
+<body>
+  <h1>Pytest HTML Report (Chaos Mode)</h1>
+  <p>This file is intentionally packed with many Selenium/WebDriver failures to break weak parsers.</p>
+
+  <table id="results-table" border="1">
+    <tr>
+      <th>Result</th><th>Name</th><th>Duration</th>
+    </tr>
+
+    <tr class="failed">
+      <td class="col-result">Failed</td>
+      <td class="col-name">tests/test_ui_login.py::test_no_such_element</td>
+      <td class="col-duration">2.31</td>
+    </tr>
+
+    <tr class="failed">
+      <td class="col-result">Failed</td>
+      <td class="col-name">tests/test_ui_checkout.py::test_timeout_wait_clickable</td>
+      <td class="col-duration">12.02</td>
+    </tr>
+
+    <tr class="failed">
+      <td class="col-result">Failed</td>
+      <td class="col-name">tests/test_ui_search.py::test_stale_element_click</td>
+      <td class="col-duration">4.55</td>
+    </tr>
+
+    <tr class="failed">
+      <td class="col-result">Failed</td>
+      <td class="col-name">tests/test_ui_cart.py::test_click_intercepted</td>
+      <td class="col-duration">6.10</td>
+    </tr>
+
+    <tr class="failed">
+      <td class="col-result">Failed</td>
+      <td class="col-name">tests/test_ui_profile.py::test_not_interactable</td>
+      <td class="col-duration">3.20</td>
+    </tr>
+
+    <tr class="failed">
+      <td class="col-result">Failed</td>
+      <td class="col-name">tests/test_ui_upload.py::test_invalid_selector</td>
+      <td class="col-duration">1.02</td>
+    </tr>
+
+    <tr class="failed">
+      <td class="col-result">Failed</td>
+      <td class="col-name">tests/test_ui_auth.py::test_invalid_cookie_domain</td>
+      <td class="col-duration">0.80</td>
+    </tr>
+
+    <tr class="failed">
+      <td class="col-result">Failed</td>
+      <td class="col-name">tests/test_ui_frames.py::test_no_such_frame</td>
+      <td class="col-duration">1.60</td>
+    </tr>
+
+    <tr class="failed">
+      <td class="col-result">Failed</td>
+      <td class="col-name">tests/test_ui_windows.py::test_no_such_window</td>
+      <td class="col-duration">1.44</td>
+    </tr>
+
+    <tr class="failed">
+      <td class="col-result">Failed</td>
+      <td class="col-name">tests/test_ui_alerts.py::test_no_alert_present</td>
+      <td class="col-duration">0.55</td>
+    </tr>
+
+    <tr class="failed">
+      <td class="col-result">Failed</td>
+      <td class="col-name">tests/test_ui_actions.py::test_move_target_out_of_bounds</td>
+      <td class="col-duration">2.05</td>
+    </tr>
+
+    <tr class="failed">
+      <td class="col-result">Failed</td>
+      <td class="col-name">tests/test_ui_driver.py::test_webdriver_disconnected</td>
+      <td class="col-duration">7.77</td>
+    </tr>
+
+    <tr class="error">
+      <td class="col-result">Error</td>
+      <td class="col-name">tests/test_ui_driver.py::test_session_not_created_version_mismatch</td>
+      <td class="col-duration">0.21</td>
+    </tr>
+
+    <tr class="error">
+      <td class="col-result">Error</td>
+      <td class="col-name">tests/test_ui_grid.py::test_unreachable_browser</td>
+      <td class="col-duration">0.30</td>
+    </tr>
+
+    <tr class="failed">
+      <td class="col-result">Failed</td>
+      <td class="col-name">tests/test_ui_network.py::test_dns_failure</td>
+      <td class="col-duration">9.90</td>
+    </tr>
+  </table>
+
+  <h2>Details</h2>
+
+  <!-- 1) NoSuchElementException -->
+  <div class="traceback" data-test="tests/test_ui_login.py::test_no_such_element">
+Traceback (most recent call last):
+  File "tests/test_ui_login.py", line 22, in test_no_such_element
+    driver.find_element(By.CSS_SELECTOR, "#loginBtn").click()
+selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {"method":"css selector","selector":"#loginBtn"}
+  (Session info: chrome=121.0.6167.0)
+  </div>
+
+  <!-- 2) TimeoutException -->
+  <div class="traceback" data-test="tests/test_ui_checkout.py::test_timeout_wait_clickable">
+Traceback (most recent call last):
+  File "tests/test_ui_checkout.py", line 58, in test_timeout_wait_clickable
+    WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.ID, "payNow")))
+selenium.common.exceptions.TimeoutException: Message: Timed out waiting for element to be clickable: (By.ID, "payNow")
+  </div>
+
+  <!-- 3) StaleElementReferenceException -->
+  <div class="traceback" data-test="tests/test_ui_search.py::test_stale_element_click">
+Traceback (most recent call last):
+  File "tests/test_ui_search.py", line 40, in test_stale_element_click
+    results[0].click()
+selenium.common.exceptions.StaleElementReferenceException: Message: stale element reference: element is not attached to the page document
+  </div>
+
+  <!-- 4) ElementClickInterceptedException -->
+  <div class="traceback" data-test="tests/test_ui_cart.py::test_click_intercepted">
+Traceback (most recent call last):
+  File "tests/test_ui_cart.py", line 77, in test_click_intercepted
+    driver.find_element(By.ID, "checkout").click()
+selenium.common.exceptions.ElementClickInterceptedException: Message: element click intercepted: Element <button id="checkout">...</button> is not clickable at point (812, 743). Other element would receive the click: <div class="modal-backdrop fade show"></div>
+  </div>
+
+  <!-- 5) ElementNotInteractableException -->
+  <div class="traceback" data-test="tests/test_ui_profile.py::test_not_interactable">
+Traceback (most recent call last):
+  File "tests/test_ui_profile.py", line 31, in test_not_interactable
+    driver.find_element(By.NAME, "email").send_keys("a@b.com")
+selenium.common.exceptions.ElementNotInteractableException: Message: element not interactable
+  </div>
+
+  <!-- 6) InvalidSelectorException -->
+  <div class="traceback" data-test="tests/test_ui_upload.py::test_invalid_selector">
+Traceback (most recent call last):
+  File "tests/test_ui_upload.py", line 19, in test_invalid_selector
+    driver.find_element(By.XPATH, "//*bad[xpath").click()
+selenium.common.exceptions.InvalidSelectorException: Message: invalid selector: Unable to locate an element with the xpath expression //*bad[xpath because of the following error:
+SyntaxError: Failed to execute 'evaluate' on 'Document': The string '//*bad[xpath' is not a valid XPath expression.
+  </div>
+
+  <!-- 7) InvalidCookieDomainException -->
+  <div class="traceback" data-test="tests/test_ui_auth.py::test_invalid_cookie_domain">
+Traceback (most recent call last):
+  File "tests/test_ui_auth.py", line 44, in test_invalid_cookie_domain
+    driver.add_cookie({"name": "session", "value": "abc"})
+selenium.common.exceptions.InvalidCookieDomainException: Message: invalid cookie domain
+  </div>
+
+  <!-- 8) NoSuchFrameException -->
+  <div class="traceback" data-test="tests/test_ui_frames.py::test_no_such_frame">
+Traceback (most recent call last):
+  File "tests/test_ui_frames.py", line 15, in test_no_such_frame
+    driver.switch_to.frame("payment_iframe")
+selenium.common.exceptions.NoSuchFrameException: Message: no such frame: payment_iframe
+  </div>
+
+  <!-- 9) NoSuchWindowException -->
+  <div class="traceback" data-test="tests/test_ui_windows.py::test_no_such_window">
+Traceback (most recent call last):
+  File "tests/test_ui_windows.py", line 29, in test_no_such_window
+    driver.switch_to.window("missing-window-handle")
+selenium.common.exceptions.NoSuchWindowException: Message: no such window: target window already closed
+  </div>
+
+  <!-- 10) NoAlertPresentException -->
+  <div class="traceback" data-test="tests/test_ui_alerts.py::test_no_alert_present">
+Traceback (most recent call last):
+  File "tests/test_ui_alerts.py", line 13, in test_no_alert_present
+    driver.switch_to.alert.accept()
+selenium.common.exceptions.NoAlertPresentException: Message: no such alert
+  </div>
+
+  <!-- 11) MoveTargetOutOfBoundsException -->
+  <div class="traceback" data-test="tests/test_ui_actions.py::test_move_target_out_of_bounds">
+Traceback (most recent call last):
+  File "tests/test_ui_actions.py", line 66, in test_move_target_out_of_bounds
+    ActionChains(driver).move_to_element(elem).perform()
+selenium.common.exceptions.MoveTargetOutOfBoundsException: Message: move target out of bounds
+  </div>
+
+  <!-- 12) WebDriverException: disconnected -->
+  <div class="traceback" data-test="tests/test_ui_driver.py::test_webdriver_disconnected">
+Traceback (most recent call last):
+  File "tests/test_ui_driver.py", line 88, in test_webdriver_disconnected
+    driver.get("https://example.com")
+selenium.common.exceptions.WebDriverException: Message: disconnected: not connected to DevTools
+  (Session info: chrome=121.0.6167.0)
+  </div>
+
+  <!-- 13) SessionNotCreatedException (version mismatch) -->
+  <div class="traceback" data-test="tests/test_ui_driver.py::test_session_not_created_version_mismatch">
+Traceback (most recent call last):
+  File "tests/test_ui_driver.py", line 10, in test_session_not_created_version_mismatch
+    driver = webdriver.Chrome()
+selenium.common.exceptions.SessionNotCreatedException: Message: session not created:
+This version of ChromeDriver only supports Chrome version 120
+Current browser version is 121.0.6167.0
+  </div>
+
+  <!-- 14) UnreachableBrowserException -->
+  <div class="traceback" data-test="tests/test_ui_grid.py::test_unreachable_browser">
+Traceback (most recent call last):
+  File "tests/test_ui_grid.py", line 21, in test_unreachable_browser
+    driver = webdriver.Remote(command_executor="http://grid:4444/wd/hub", options=options)
+selenium.common.exceptions.WebDriverException: Message: Unable to connect to the remote server
+Caused by: selenium.common.exceptions.UnreachableBrowserException: Message: unreachable browser
+  </div>
+
+  <!-- 15) DNS / network failure -->
+  <div class="traceback" data-test="tests/test_ui_network.py::test_dns_failure">
+Traceback (most recent call last):
+  File "tests/test_ui_network.py", line 50, in test_dns_failure
+    driver.get("https://not-a-real-domain-xyz.invalid")
+selenium.common.exceptions.WebDriverException: Message: unknown error: net::ERR_NAME_NOT_RESOLVED
+  </div>
+
+  <h2>Captured log (combined)</h2>
+  <div class="log">
+INFO Build=ci-9999  SHA=deadbeef  Env=staging
+WARN Retrying click(#checkout) attempt=2
+WARN Retrying click(#checkout) attempt=3
+ERROR Gave up after retries
+INFO Network: 504 from /api/payment/init
+INFO Network: 502 from /api/orders
+WARN token expired for user_id=123
+  </div>
+
+</body>
+</html>

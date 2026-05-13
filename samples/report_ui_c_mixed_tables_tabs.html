@@ -1,0 +1,133 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Report UI C</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .tabs a { margin-right: 10px; text-decoration: none; }
+    .status { padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+    .s-pass { background: #e7ffe7; }
+    .s-fail { background: #ffe7e7; }
+    .s-err  { background: #fff1db; }
+    .s-skip { background: #e7efff; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+    th, td { border: 1px solid #ddd; padding: 8px; }
+    .mono { white-space: pre-wrap; font-family: ui-monospace, Menlo, monospace; border: 1px solid #ddd; padding: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Pytest HTML Report (UI C)</h1>
+
+    <div class="tabs">
+      <a href="#summary">Summary</a>
+      <a href="#results">Results</a>
+      <a href="#failures">Failures</a>
+    </div>
+
+    <h2 id="summary">Summary</h2>
+    <table id="summary-table">
+      <tr><th>Env</th><th>Build</th><th>Total</th><th>Passed</th><th>Failed</th><th>Error</th><th>Skipped</th></tr>
+      <tr><td>prod-sim</td><td>3307</td><td>6</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>
+    </table>
+
+    <h2 id="results">Results</h2>
+    <table id="case-table">
+      <tr><th>TestCase</th><th>Status</th><th>Secs</th><th>Details</th></tr>
+
+      <tr>
+        <td>tests/test_home.py::test_header_visible</td>
+        <td><span class="status s-pass">PASS</span></td>
+        <td>0.20</td>
+        <td><a href="#tc1">view</a></td>
+      </tr>
+
+      <tr>
+        <td>tests/test_cart.py::test_click_checkout</td>
+        <td><span class="status s-fail">FAIL</span></td>
+        <td>6.10</td>
+        <td><a href="#tc2">view</a></td>
+      </tr>
+
+      <tr>
+        <td>tests/test_upload.py::test_bad_xpath_selector</td>
+        <td><span class="status s-fail">FAIL</span></td>
+        <td>1.02</td>
+        <td><a href="#tc3">view</a></td>
+      </tr>
+
+      <tr>
+        <td>tests/test_driver.py::test_driver_session</td>
+        <td><span class="status s-err">ERROR</span></td>
+        <td>0.19</td>
+        <td><a href="#tc4">view</a></td>
+      </tr>
+
+      <tr>
+        <td>tests/test_api.py::test_create_order_201</td>
+        <td><span class="status s-pass">PASS</span></td>
+        <td>0.33</td>
+        <td><a href="#tc5">view</a></td>
+      </tr>
+
+      <tr>
+        <td>tests/test_profile.py::test_name_case_sensitive</td>
+        <td><span class="status s-pass">PASS</span></td>
+        <td>0.41</td>
+        <td><a href="#tc6">view</a></td>
+      </tr>
+    </table>
+
+    <h2 id="failures">Failure Details</h2>
+
+    <div id="tc1" class="mono">
+PASS
+INFO GET /home 200
+INFO Header visible
+    </div>
+
+    <div id="tc2" class="mono">
+Traceback (most recent call last):
+  File "tests/test_cart.py", line 77, in test_click_checkout
+    driver.find_element(By.ID, "checkout").click()
+selenium.common.exceptions.ElementClickInterceptedException: Message: element click intercepted:
+Other element would receive the click: <div class="modal-backdrop fade show"></div>
+
+LOG:
+WARN Retrying click(#checkout) attempt=2
+ERROR Gave up after retries
+    </div>
+
+    <div id="tc3" class="mono">
+Traceback (most recent call last):
+  File "tests/test_upload.py", line 19, in test_bad_xpath_selector
+    driver.find_element(By.XPATH, "//*bad[xpath").click()
+selenium.common.exceptions.InvalidSelectorException: Message: invalid selector: The string '//*bad[xpath' is not a valid XPath expression.
+    </div>
+
+    <div id="tc4" class="mono">
+Traceback (most recent call last):
+  File "tests/test_driver.py", line 10, in test_driver_session
+    driver = webdriver.Chrome()
+selenium.common.exceptions.SessionNotCreatedException: Message: session not created:
+This version of ChromeDriver only supports Chrome version 120
+Current browser version is 121.0.6167.0
+    </div>
+
+    <div id="tc5" class="mono">
+PASS
+INFO POST /api/orders 201
+INFO order_id=999
+    </div>
+
+    <div id="tc6" class="mono">
+PASS
+INFO GET /profile 200
+INFO actual_name=Navya
+    </div>
+
+  </div>
+</body>
+</html>

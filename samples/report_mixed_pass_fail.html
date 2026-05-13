@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <title>Test Report</title>
+    <style>
+body {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  min-width: 800px;
+  color: #999;
+}
+h1 { font-size: 24px; color: black; }
+h2 { font-size: 16px; color: black; }
+p  { color: black; }
+a  { color: #999; }
+table { border-collapse: collapse; }
+
+/******************************
+ * SUMMARY INFORMATION
+ ******************************/
+#environment td {
+  padding: 5px;
+  border: 1px solid #E6E6E6;
+}
+#environment tr:nth-child(odd) { background-color: #f6f6f6; }
+
+/******************************
+ * TEST RESULT COLORS
+ ******************************/
+span.passed, .passed .col-result { color: green; }
+
+span.skipped,
+span.xfailed,
+span.rerun,
+.skipped .col-result,
+.xfailed .col-result,
+.rerun .col-result { color: orange; }
+
+span.error,
+span.failed,
+span.xpassed,
+.error .col-result,
+.failed .col-result,
+.xpassed .col-result { color: red; }
+
+/******************************
+ * RESULTS TABLE
+ ******************************/
+#results-table {
+  border: 1px solid #e6e6e6;
+  color: #999;
+  font-size: 12px;
+  width: 100%;
+}
+#results-table th,
+#results-table td {
+  padding: 5px;
+  border: 1px solid #E6E6E6;
+  text-align: left;
+}
+#results-table th { font-weight: bold; }
+
+/******************************
+ * EXTRA
+ ******************************/
+.log {
+  background-color: #e6e6e6;
+  border: 1px solid #e6e6e6;
+  color: black;
+  display: block;
+  font-family: "Courier New", Courier, monospace;
+  height: 230px;
+  overflow-y: scroll;
+  padding: 5px;
+  white-space: pre-wrap;
+}
+.log:only-child { height: inherit; }
+
+.collapsed { display: none; }
+
+.expander::after {
+  content: " (show details)";
+  color: #BBB;
+  font-style: italic;
+  cursor: pointer;
+}
+.collapser::after {
+  content: " (hide details)";
+  color: #BBB;
+  font-style: italic;
+  cursor: pointer;
+}
+.sortable { cursor: pointer; }
+.sort-icon {
+  font-size: 0px;
+  float: left;
+  margin-right: 5px;
+  margin-top: 5px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+}
+.inactive .sort-icon { border-top: 8px solid #E6E6E6; }
+.asc.active .sort-icon { border-bottom: 8px solid #999; }
+.desc.active .sort-icon { border-top: 8px solid #999; }
+    </style>
+  </head>
+
+  <body onLoad="init()">
+
+    <script>
+function toArray(iter) { if (iter === null) return null; return Array.prototype.slice.call(iter); }
+function find(selector, elem) { if (!elem) elem = document; return elem.querySelector(selector); }
+function findAll(selector, elem) { if (!elem) elem = document; return toArray(elem.querySelectorAll(selector)); }
+
+function sortColumn(elem) {
+  toggleSortStates(elem);
+  const colIndex = toArray(elem.parentNode.childNodes).indexOf(elem);
+  let key;
+  if (elem.classList.contains('result')) key = keyResult;
+  else if (elem.classList.contains('links')) key = keyLink;
+  else key = keyAlpha;
+  sortTable(elem, key(colIndex));
+}
+
+function showAllExtras() { findAll('.col-result').forEach(showExtras); }
+function hideAllExtras() { findAll('.col-result').forEach(hideExtras); }
+
+function showExtras(colresultElem) {
+  const extras = colresultElem.parentNode.nextElementSibling;
+  const expandcollapse = colresultElem.firstElementChild;
+  extras.classList.remove('collapsed');
+  expandcollapse.classList.remove('expander');
+  expandcollapse.classList.add('collapser');
+}
+
+function hideExtras(colresultElem) {
+  const extras = colresultElem.parentNode.nextElementSibling;
+  const expandcollapse = colresultElem.firstElementChild;
+  extras.classList.add('collapsed');
+  expandcollapse.classList.remove('collapser');
+  expandcollapse.classList.add('expander');
+}
+
+function showFilters() {
+  const filterItems = document.getElementsByClassName('filter');
+  for (let i = 0; i < filterItems.length; i++) filterItems[i].hidden = false;
+}
+
+function addCollapse() {
+  const resulttable = find('table#results-table');
+  const showhideall = document.createElement('p');
+  showhideall.innerHTML =
+    '<a href="javascript:showAllExtras()">Show all details</a> / ' +
+    '<a href="javascript:hideAllExtras()">Hide all details</a>';
+  resulttable.parentElement.insertBefore(showhideall, resulttable);
+
+  findAll('.col-result').forEach(function(elem) {
+    const collapsed = getQueryParameter('collapsed') || 'Passed';
+    const extras = elem.parentNode.nextElementSibling;
+    const expandcollapse = document.createElement('span');
+    if (extras.classList.contains('collapsed')) {
+      expandcollapse.classList.add('expander');
+    } else if (collapsed.includes(elem.innerHTML)) {
+      extras.classList.add('collapsed');
+      expandcollapse.classList.add('expander');
+    } else {
+      expandcollapse.classList.add('collapser');
+    }
+    elem.appendChild(expandcollapse);
+
+    elem.addEventListener('click', function(event) {
+      if (event.currentTarget.parentNode.nextElementSibling.classList.contains('collapsed')) showExtras(event.currentTarget);
+      else hideExtras(event.currentTarget);
+    });
+  });
+}
+
+function getQueryParameter(name) {
+  const match = RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
+  return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+}
+
+function init() {
+  resetSortHeaders();
+  addCollapse();
+  showFilters();
+  sortColumn(find('.initial-sort'));
+  findAll('.sortable').forEach(function(elem) {
+    elem.addEventListener('click', function() { sortColumn(elem); }, false);
+  });
+}
+
+function sortTable(clicked, keyFunc) {
+  const rows = findAll('.results-table-row');
+  const reversed = !clicked.classList.contains('asc');
+  const sortedRows = sort(rows, keyFunc, reversed);
+  const thead = document.getElementById('results-table-head');
+  document.getElementById('results-table').remove();
+  const parent = document.createElement('table');
+  parent.id = 'results-table';
+  parent.appendChild(thead);
+  sortedRows.forEach(function(elem) { parent.appendChild(elem); });
+  document.getElementsByTagName('BODY')[0].appendChild(parent);
+}
+
+function sort(items, keyFunc, reversed) {
+  const sortArray = items.map(function(item, i) { return [keyFunc(item), i]; });
+  sortArray.sort(function(a, b) {
+    const keyA = a[0], keyB = b[0];
+    if (keyA == keyB) return 0;
+    if (reversed) return keyA < keyB ? 1 : -1;
+    else return keyA > keyB ? 1 : -1;
+  });
+  return sortArray.map(function(item) { return items[item[1]]; });
+}
+
+function keyAlpha(colIndex) {
+  return function(elem) { return elem.childNodes[1].childNodes[colIndex].firstChild.data.toLowerCase(); };
+}
+function keyLink(colIndex) {
+  return function(elem) {
+    const dataCell = elem.childNodes[1].childNodes[colIndex].firstChild;
+    return dataCell == null ? '' : dataCell.innerText.toLowerCase();
+  };
+}
+function keyResult(colIndex) {
+  return function(elem) {
+    const strings = ['Error', 'Failed', 'Rerun', 'XFailed', 'XPassed', 'Skipped', 'Passed'];
+    return strings.indexOf(elem.childNodes[1].childNodes[colIndex].firstChild.data);
+  };
+}
+
+function resetSortHeaders() {
+  findAll('.sort-icon').forEach(function(elem) { elem.parentNode.removeChild(elem); });
+  findAll('.sortable').forEach(function(elem) {
+    const icon = document.createElement('div');
+    icon.className = 'sort-icon';
+    icon.textContent = 'vvv';
+    elem.insertBefore(icon, elem.firstChild);
+    elem.classList.remove('desc', 'active');
+    elem.classList.add('asc', 'inactive');
+  });
+}
+
+function toggleSortStates(elem) {
+  if (elem.classList.contains('active')) { elem.classList.toggle('asc'); elem.classList.toggle('desc'); }
+  if (elem.classList.contains('inactive')) {
+    resetSortHeaders();
+    elem.classList.remove('inactive');
+    elem.classList.add('active');
+  }
+}
+
+function isAllRowsHidden(value) { return value.hidden == false; }
+
+function filterTable(elem) {
+  const outcomeAtt = 'data-test-result';
+  const outcome = elem.getAttribute(outcomeAtt);
+  const classOutcome = outcome + ' results-table-row';
+  const outcomeRows = document.getElementsByClassName(classOutcome);
+
+  for(let i = 0; i < outcomeRows.length; i++){
+    outcomeRows[i].hidden = !elem.checked;
+  }
+
+  const rows = findAll('.results-table-row').filter(isAllRowsHidden);
+  const allRowsHidden = rows.length == 0 ? true : false;
+  const notFoundMessage = document.getElementById('not-found-message');
+  notFoundMessage.hidden = !allRowsHidden;
+}
+    </script>
+
+    <h1>report_mixed_pass_fail.html</h1>
+    <p>Report generated on 13-Feb-2026 at 15:45:22 by
+      <a href="https://pypi.python.org/pypi/pytest-html">pytest-html</a> v3.1.1
+    </p>
+
+    <h2>Environment</h2>
+    <table id="environment">
+      <tr><td>Packages</td><td>{"pytest":"6.2.4","selenium":"4.16.0","beautifulsoup4":"4.12.0"}</td></tr>
+      <tr><td>Platform</td><td>macOS-14.0-arm64</td></tr>
+      <tr><td>Python</td><td>3.11.6</td></tr>
+      <tr><td>Browser</td><td>Chrome 121</td></tr>
+      <tr><td>CI</td><td>false</td></tr>
+    </table>
+
+    <h2>Summary</h2>
+    <p>6 tests ran in 27.88 seconds.</p>
+
+    <p class="filter" hidden="true">(Un)check the boxes to filter the results.</p>
+
+    <input checked="true" class="filter" data-test-result="passed" hidden="true" name="filter_checkbox"
+           onChange="filterTable(this)" type="checkbox"/>
+    <span class="passed">3 passed</span>,
+
+    <input checked="true" class="filter" data-test-result="skipped" hidden="true" name="filter_checkbox"
+           onChange="filterTable(this)" type="checkbox"/>
+    <span class="skipped">1 skipped</span>,
+
+    <input checked="true" class="filter" data-test-result="failed" hidden="true" name="filter_checkbox"
+           onChange="filterTable(this)" type="checkbox"/>
+    <span class="failed">1 failed</span>,
+
+    <input checked="true" class="filter" data-test-result="error" hidden="true" name="filter_checkbox"
+           onChange="filterTable(this)" type="checkbox"/>
+    <span class="error">1 errors</span>,
+
+    <input checked="true" class="filter" data-test-result="xfailed" disabled="true" hidden="true" name="filter_checkbox"
+           onChange="filterTable(this)" type="checkbox"/>
+    <span class="xfailed">0 expected failures</span>,
+
+    <input checked="true" class="filter" data-test-result="xpassed" disabled="true" hidden="true" name="filter_checkbox"
+           onChange="filterTable(this)" type="checkbox"/>
+    <span class="xpassed">0 unexpected passes</span>
+
+    <h2>Results</h2>
+
+    <table id="results-table">
+      <thead id="results-table-head">
+        <tr>
+          <th class="sortable result initial-sort" col="result">Result</th>
+          <th class="sortable" col="name">Test</th>
+          <th class="sortable" col="duration">Duration</th>
+          <th class="sortable links" col="links">Links</th>
+        </tr>
+        <tr hidden="true" id="not-found-message">
+          <th colspan="4">No results found. Try to check the filters</th>
+        </tr>
+      </thead>
+
+      <!-- PASSED #1 -->
+      <tbody class="passed results-table-row" data-test-result="passed">
+        <tr>
+          <td class="col-result">Passed</td>
+          <td class="col-name">tests/test_smoke.py::test_home_page_title</td>
+          <td class="col-duration">0.42</td>
+          <td class="col-links"></td>
+        </tr>
+        <tr>
+          <td class="extra" colspan="4">
+            <div class="empty log">No log output captured.</div>
+          </td>
+        </tr>
+      </tbody>
+
+      <!-- PASSED #2 -->
+      <tbody class="passed results-table-row" data-test-result="passed">
+        <tr>
+          <td class="col-result">Passed</td>
+          <td class="col-name">tests/test_api.py::test_get_user_200</td>
+          <td class="col-duration">0.30</td>
+          <td class="col-links"></td>
+        </tr>
+        <tr>
+          <td class="extra" colspan="4">
+            <div class="log">INFO GET /api/user/123 200
+INFO response_time_ms=120</div>
+          </td>
+        </tr>
+      </tbody>
+
+      <!-- FAILED (Selenium locator) -->
+      <tbody class="failed results-table-row" data-test-result="failed">
+        <tr>
+          <td class="col-result">Failed</td>
+          <td class="col-name">tests/test_login.py::test_login_button_present</td>
+          <td class="col-duration">2.31</td>
+          <td class="col-links"></td>
+        </tr>
+        <tr>
+          <td class="extra" colspan="4">
+            <div class="log">
+Traceback (most recent call last):
+  File "tests/test_login.py", line 22, in test_login_button_present
+    driver.find_element(By.CSS_SELECTOR, "#loginBtn").click()
+selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {"method":"css selector","selector":"#loginBtn"}
+(Session info: chrome=121.0.6167.0)
+
+Captured stdout:
+INFO URL=https://example.com/login
+INFO Browser=Chrome 121
+INFO Screenshot=artifacts/test_login_button_present.png
+            </div>
+          </td>
+        </tr>
+      </tbody>
+
+      <!-- ERROR (driver mismatch) -->
+      <tbody class="error results-table-row" data-test-result="error">
+        <tr>
+          <td class="col-result">Error</td>
+          <td class="col-name">tests/test_driver.py::test_session_start</td>
+          <td class="col-duration">0.18</td>
+          <td class="col-links"></td>
+        </tr>
+        <tr>
+          <td class="extra" colspan="4">
+            <div class="log">
+Traceback (most recent call last):
+  File "tests/test_driver.py", line 10, in test_session_start
+    driver = webdriver.Chrome()
+selenium.common.exceptions.SessionNotCreatedException: Message: session not created:
+This version of ChromeDriver only supports Chrome version 120
+Current browser version is 121.0.6167.0
+
+Captured stderr:
+ERROR Could not start session
+INFO Host=local-mac
+            </div>
+          </td>
+        </tr>
+      </tbody>
+
+      <!-- SKIPPED -->
+      <tbody class="skipped results-table-row" data-test-result="skipped">
+        <tr>
+          <td class="col-result">Skipped</td>
+          <td class="col-name">tests/test_featureflag.py::test_new_banner</td>
+          <td class="col-duration">0.00</td>
+          <td class="col-links"></td>
+        </tr>
+        <tr>
+          <td class="extra" colspan="4">
+            <div class="log">SKIPPED: Feature flag NEW_BANNER disabled in environment</div>
+          </td>
+        </tr>
+      </tbody>
+
+      <!-- PASSED #3 -->
+      <tbody class="passed results-table-row" data-test-result="passed">
+        <tr>
+          <td class="col-result">Passed</td>
+          <td class="col-name">tests/test_profile.py::test_profile_name_ok</td>
+          <td class="col-duration">0.55</td>
+          <td class="col-links"></td>
+        </tr>
+        <tr>
+          <td class="extra" colspan="4">
+            <div class="log">INFO GET /profile 200
+INFO actual_name=Navya</div>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Report UI B</title>
+  <style>
+    body { font-family: system-ui, Arial; background: #fafafa; }
+    .topbar { padding: 12px; background: #111; color: #fff; }
+    .grid { display: grid; grid-template-columns: 120px 1fr 120px; gap: 8px; padding: 12px; }
+    .grid div { padding: 8px; background: #fff; border: 1px solid #ddd; }
+    .cards { padding: 12px; }
+    .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 10px 0; }
+    .badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; display: inline-block; }
+    .passed { background: #e9ffe9; }
+    .failed { background: #ffe9e9; }
+    .error  { background: #fff1db; }
+    .skipped { background: #e9efff; }
+    .mono { white-space: pre-wrap; font-family: ui-monospace, Menlo, monospace; border: 1px solid #eee; padding: 10px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <strong>Pytest Report (UI B)</strong> | Env: QA | Build: 2044
+  </div>
+
+  <div class="grid" id="quick-grid">
+    <div><strong>Status</strong></div><div><strong>Test</strong></div><div><strong>Time</strong></div>
+
+    <div data-status="passed">Passed</div>
+    <div data-nodeid="tests/test_api.py::test_get_user_200">tests/test_api.py::test_get_user_200</div>
+    <div>0.30</div>
+
+    <div data-status="failed">Failed</div>
+    <div data-nodeid="tests/test_checkout.py::test_checkout_payment">tests/test_checkout.py::test_checkout_payment</div>
+    <div>12.02</div>
+
+    <div data-status="failed">Failed</div>
+    <div data-nodeid="tests/test_search.py::test_stale_results_click">tests/test_search.py::test_stale_results_click</div>
+    <div>4.55</div>
+
+    <div data-status="skipped">Skipped</div>
+    <div data-nodeid="tests/test_feature.py::test_beta_badge">tests/test_feature.py::test_beta_badge</div>
+    <div>0.00</div>
+  </div>
+
+  <div class="cards" id="details-cards">
+    <h2>Details</h2>
+
+    <div class="card" data-nodeid="tests/test_api.py::test_get_user_200">
+      <div class="badge passed">Passed</div>
+      <div><strong>tests/test_api.py::test_get_user_200</strong></div>
+      <div class="mono">INFO GET /api/user/123 200
+INFO response_time_ms=120</div>
+    </div>
+
+    <div class="card" data-nodeid="tests/test_checkout.py::test_checkout_payment">
+      <div class="badge failed">Failed</div>
+      <div><strong>tests/test_checkout.py::test_checkout_payment</strong></div>
+      <div class="mono">
+Traceback (most recent call last):
+  File "tests/test_checkout.py", line 58, in test_checkout_payment
+    WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.ID, "payNow")))
+selenium.common.exceptions.TimeoutException: Message: Timed out waiting for element to be clickable
+      </div>
+      <div class="mono">WARN Network logs: 504 from /api/payment/init
+INFO RequestId=8f2c1a</div>
+    </div>
+
+    <div class="card" data-nodeid="tests/test_search.py::test_stale_results_click">
+      <div class="badge failed">Failed</div>
+      <div><strong>tests/test_search.py::test_stale_results_click</strong></div>
+      <div class="mono">
+Traceback (most recent call last):
+  File "tests/test_search.py", line 40, in test_stale_results_click
+    results[0].click()
+selenium.common.exceptions.StaleElementReferenceException: Message: stale element reference
+      </div>
+      <div class="mono">INFO query=shoes
+INFO results_count=20</div>
+    </div>
+
+    <div class="card" data-nodeid="tests/test_feature.py::test_beta_badge">
+      <div class="badge skipped">Skipped</div>
+      <div><strong>tests/test_feature.py::test_beta_badge</strong></div>
+      <div class="mono">SKIPPED: Feature flag BETA_BADGE disabled</div>
+    </div>
+  </div>
+</body>
+</html>

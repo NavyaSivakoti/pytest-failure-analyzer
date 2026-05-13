@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Analysis Results</h1>
+  <p><strong>Source:</strong> {{ report.source_filename }}</p>
+  <p>
+    <strong>Total tests seen:</strong> {{ report.total_tests_seen }} |
+    <strong>Failures/errors:</strong> {{ report.total_failures }}
+  </p>
+  <p>
+    <a href="{{ url_for('export_full_analysis', analysis_id=report.analysis_id) }}">Download Full JSON</a>
+  </p>
+</section>
+
+<section class="card filters">
+  <label>
+    Category
+    <select id="filter-category">
+      <option value="">All</option>
+      {% for category in categories %}
+      <option value="{{ category }}">{{ category }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>
+    Status
+    <select id="filter-status">
+      <option value="">All</option>
+      {% for status in statuses %}
+      <option value="{{ status }}">{{ status }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>
+    Min confidence
+    <input id="filter-confidence" type="number" min="0" max="1" step="0.01" value="0" />
+  </label>
+
+  <label>
+    Search test name
+    <input id="filter-search" type="text" placeholder="substring" />
+  </label>
+</section>
+
+<section class="card">
+  <table id="results-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Test</th>
+        <th>Status</th>
+        <th>Duration (s)</th>
+        <th>Category</th>
+        <th>Confidence</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in report.failures %}
+      <tr
+        data-category="{{ item.classification.category }}"
+        data-status="{{ item.failure.status }}"
+        data-confidence="{{ item.classification.confidence }}"
+        data-test-name="{{ item.failure.test_name|lower }}"
+      >
+        <td>{{ item.failure.failure_id }}</td>
+        <td>{{ item.failure.test_name }}</td>
+        <td>{{ item.failure.status }}</td>
+        <td>{{ "%.3f"|format(item.failure.duration_seconds or 0) }}</td>
+        <td>{{ item.classification.category }}</td>
+        <td>{{ item.classification.confidence }}</td>
+        <td>
+          <a href="{{ url_for('failure_detail', analysis_id=report.analysis_id, failure_id=item.failure.failure_id) }}">Details</a>
+          |
+          <a href="{{ url_for('export_failure', analysis_id=report.analysis_id, failure_id=item.failure.failure_id) }}">JSON</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<script>
+  const category = document.getElementById("filter-category");
+  const status = document.getElementById("filter-status");
+  const confidence = document.getElementById("filter-confidence");
+  const search = document.getElementById("filter-search");
+  const rows = Array.from(document.querySelectorAll("#results-table tbody tr"));
+
+  function applyFilters() {
+    const selectedCategory = category.value;
+    const selectedStatus = status.value;
+    const minConfidence = Number(confidence.value || 0);
+    const searchText = search.value.trim().toLowerCase();
+
+    rows.forEach((row) => {
+      const keepCategory = !selectedCategory || row.dataset.category === selectedCategory;
+      const keepStatus = !selectedStatus || row.dataset.status === selectedStatus;
+      const keepConfidence = Number(row.dataset.confidence) >= minConfidence;
+      const keepSearch = !searchText || row.dataset.testName.includes(searchText);
+      row.style.display = keepCategory && keepStatus && keepConfidence && keepSearch ? "" : "none";
+    });
+  }
+
+  [category, status, confidence, search].forEach((el) => {
+    el.addEventListener("input", applyFilters);
+    el.addEventListener("change", applyFilters);
+  });
+</script>
+{% endblock %}

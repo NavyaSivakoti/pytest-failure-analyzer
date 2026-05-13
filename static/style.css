@@ -1,0 +1,93 @@
+:root {
+  --bg: #f6f8fb;
+  --fg: #182133;
+  --panel: #ffffff;
+  --line: #d6dbe6;
+  --accent: #0f6db4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: linear-gradient(180deg, #eef4fb, #f7f9fc);
+  color: var(--fg);
+}
+
+.site-header {
+  padding: 1rem 1.2rem;
+  background: #0a233f;
+}
+
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.container {
+  width: min(1100px, 92vw);
+  margin: 1.5rem auto;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.8rem;
+}
+
+label {
+  display: grid;
+  font-size: 0.9rem;
+  gap: 0.2rem;
+}
+
+input,
+select,
+button {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 0.5rem;
+  vertical-align: top;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #111827;
+  color: #ecf0f7;
+  padding: 0.8rem;
+  border-radius: 8px;
+}

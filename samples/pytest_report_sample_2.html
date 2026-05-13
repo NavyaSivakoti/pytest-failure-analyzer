@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8" /><title>pytest-html report 2</title></head>
+  <body>
+    <table id="results-table">
+      <tbody>
+        <tr class="failed" id="r3">
+          <td class="col-result">Failed</td>
+          <td class="col-name">tests/auth/test_session.py::test_refresh_token_flow</td>
+          <td class="col-duration">121.4s</td>
+        </tr>
+        <tr class="extras-row">
+          <td colspan="3">
+            <pre class="traceback">AssertionError: expected 200 but got 401 Unauthorized\nToken expired while calling /refresh</pre>
+            <pre class="stderr">session expired after idle timeout</pre>
+          </td>
+        </tr>
+
+        <tr class="failed" id="r4">
+          <td class="col-result">Failed</td>
+          <td class="col-name">tests/ui/test_profile.py::test_save_profile</td>
+          <td class="col-duration">1.49s</td>
+        </tr>
+        <tr class="extras-row">
+          <td colspan="3">
+            <pre class="traceback">selenium.common.exceptions.StaleElementReferenceException: stale element reference: element is not attached to the page document</pre>
+            <pre class="logs">retry attempt 1</pre>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

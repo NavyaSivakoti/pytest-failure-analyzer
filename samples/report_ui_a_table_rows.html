@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Report UI A</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    .summary { padding: 10px; border: 1px solid #ddd; margin-bottom: 12px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: 8px; border: 1px solid #ddd; }
+    tr.passed { background: #f3fff3; }
+    tr.failed { background: #fff3f3; }
+    tr.error  { background: #fff7e6; }
+    tr.skipped { background: #f3f6ff; }
+    .details { margin-top: 16px; }
+    .traceback, .log { white-space: pre-wrap; border: 1px solid #ddd; padding: 10px; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <h1>Pytest HTML Report (UI A)</h1>
+
+  <div class="summary">
+    <strong>Run:</strong> staging | <strong>Build:</strong> 1021 | <strong>Commit:</strong> a1b2c3d
+  </div>
+
+  <table id="results-table">
+    <tr>
+      <th>Result</th><th>Name</th><th>Duration(s)</th>
+    </tr>
+    <tr class="passed">
+      <td class="col-result">Passed</td>
+      <td class="col-name">tests/test_smoke.py::test_home_page_title</td>
+      <td class="col-duration">0.42</td>
+    </tr>
+    <tr class="failed">
+      <td class="col-result">Failed</td>
+      <td class="col-name">tests/test_login.py::test_login_button_present</td>
+      <td class="col-duration">2.31</td>
+    </tr>
+    <tr class="error">
+      <td class="col-result">Error</td>
+      <td class="col-name">tests/test_driver.py::test_session_start</td>
+      <td class="col-duration">0.18</td>
+    </tr>
+    <tr class="skipped">
+      <td class="col-result">Skipped</td>
+      <td class="col-name">tests/test_featureflag.py::test_new_banner</td>
+      <td class="col-duration">0.00</td>
+    </tr>
+  </table>
+
+  <div class="details">
+    <h2>Details</h2>
+
+    <h3>tests/test_login.py::test_login_button_present</h3>
+    <div class="traceback" data-test="tests/test_login.py::test_login_button_present">
+Traceback (most recent call last):
+  File "tests/test_login.py", line 22, in test_login_button_present
+    driver.find_element(By.CSS_SELECTOR, "#loginBtn").click()
+selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: #loginBtn
+    </div>
+    <div class="log" data-test="tests/test_login.py::test_login_button_present">
+INFO URL=https://example.com/login
+INFO Browser=Chrome 121
+INFO Screenshot=artifacts/test_login_button_present.png
+    </div>
+
+    <h3>tests/test_driver.py::test_session_start</h3>
+    <div class="traceback" data-test="tests/test_driver.py::test_session_start">
+Traceback (most recent call last):
+  File "tests/test_driver.py", line 10, in test_session_start
+    driver = webdriver.Chrome()
+selenium.common.exceptions.SessionNotCreatedException: Message: session not created:
+This version of ChromeDriver only supports Chrome version 120
+Current browser version is 121.0.6167.0
+    </div>
+
+    <h3>tests/test_featureflag.py::test_new_banner</h3>
+    <div class="log" data-test="tests/test_featureflag.py::test_new_banner">
+SKIPPED: Feature flag NEW_BANNER disabled in environment
+    </div>
+  </div>
+</body>
+</html>

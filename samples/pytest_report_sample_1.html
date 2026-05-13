@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8" /><title>pytest-html report</title></head>
+  <body>
+    <table id="results-table">
+      <tbody>
+        <tr class="passed">
+          <td class="col-result">Passed</td>
+          <td class="col-name">tests/test_smoke.py::test_healthcheck</td>
+          <td class="col-duration">0.31s</td>
+        </tr>
+
+        <tr class="failed" id="r1">
+          <td class="col-result">Failed</td>
+          <td class="col-name">tests/ui/test_checkout.py::test_checkout_button_click</td>
+          <td class="col-duration">8.22s</td>
+        </tr>
+        <tr class="extras-row">
+          <td colspan="3">
+            <div class="traceback">
+              selenium.common.exceptions.NoSuchElementException: Unable to locate element: [id="checkout-btn"]
+            </div>
+            <pre class="logs">INFO waiting for checkout button\nDEBUG locator=checkout-btn</pre>
+          </td>
+        </tr>
+
+        <tr class="error" id="r2">
+          <td class="col-result">Error</td>
+          <td class="col-name">tests/api/test_orders.py::test_create_order</td>
+          <td class="col-duration">2.05s</td>
+        </tr>
+        <tr class="extras-row">
+          <td colspan="3">
+            <pre class="traceback">requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: /orders</pre>
+            <pre class="stdout">POST /orders payload={'item':'A1'}\nresponse status code 500</pre>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

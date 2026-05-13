@@ -1,0 +1,746 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 12 /Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 27 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 2295 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 0 0 Tm
+1 0 0 1 54 738 Tm (# Failed Test Analyzer) Tj
+1 0 0 1 54 724 Tm (## Super Simple and Complete Project Guide) Tj
+1 0 0 1 54 710 Tm () Tj
+1 0 0 1 54 696 Tm (This guide is written in very easy language.) Tj
+1 0 0 1 54 682 Tm (It explains everything about the project from start to end.) Tj
+1 0 0 1 54 668 Tm (If you know basic Python, you can understand this project fully.) Tj
+1 0 0 1 54 654 Tm () Tj
+1 0 0 1 54 640 Tm (---) Tj
+1 0 0 1 54 626 Tm () Tj
+1 0 0 1 54 612 Tm (## 1. What Is This Project?) Tj
+1 0 0 1 54 598 Tm () Tj
+1 0 0 1 54 584 Tm (Imagine you have a class test report.) Tj
+1 0 0 1 54 570 Tm (Some students passed, some failed.) Tj
+1 0 0 1 54 556 Tm (Now imagine this is for computer tests \(automated tests\).) Tj
+1 0 0 1 54 542 Tm () Tj
+1 0 0 1 54 528 Tm (This app does the same kind of checking:) Tj
+1 0 0 1 54 514 Tm (- It reads a **pytest HTML report file**.) Tj
+1 0 0 1 54 500 Tm (- It finds only the tests that **failed** or had **errors**.) Tj
+1 0 0 1 54 486 Tm (- It reads details like:) Tj
+1 0 0 1 54 472 Tm (  - test name) Tj
+1 0 0 1 54 458 Tm (  - how long it took) Tj
+1 0 0 1 54 444 Tm (  - traceback \(error story\)) Tj
+1 0 0 1 54 430 Tm (  - logs \(extra messages\)) Tj
+1 0 0 1 54 416 Tm (- It decides what kind of failure it is.) Tj
+1 0 0 1 54 402 Tm (- It shows all this in a web dashboard.) Tj
+1 0 0 1 54 388 Tm (- It can also give data in JSON format.) Tj
+1 0 0 1 54 374 Tm () Tj
+1 0 0 1 54 360 Tm (Project name: **Failed Test Analyzer**) Tj
+1 0 0 1 54 346 Tm () Tj
+1 0 0 1 54 332 Tm (---) Tj
+1 0 0 1 54 318 Tm () Tj
+1 0 0 1 54 304 Tm (## 2. What Problem Does It Solve?) Tj
+1 0 0 1 54 290 Tm () Tj
+1 0 0 1 54 276 Tm (When a big test run fails, reports can be huge.) Tj
+1 0 0 1 54 262 Tm (Reading each failure one by one is slow.) Tj
+1 0 0 1 54 248 Tm () Tj
+1 0 0 1 54 234 Tm (This tool helps by:) Tj
+1 0 0 1 54 220 Tm (- showing only failed/error tests) Tj
+1 0 0 1 54 206 Tm (- grouping failures by category) Tj
+1 0 0 1 54 192 Tm (- giving confidence score) Tj
+1 0 0 1 54 178 Tm (- making it easy to filter and inspect) Tj
+1 0 0 1 54 164 Tm () Tj
+1 0 0 1 54 150 Tm (So debugging is faster.) Tj
+1 0 0 1 54 136 Tm () Tj
+1 0 0 1 54 122 Tm (---) Tj
+1 0 0 1 54 108 Tm () Tj
+1 0 0 1 54 94 Tm (## 3. Main Features) Tj
+1 0 0 1 54 80 Tm () Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 27 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2268 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 0 0 Tm
+1 0 0 1 54 738 Tm (1. Upload one pytest-html report \(`.html`\).) Tj
+1 0 0 1 54 724 Tm (2. Parse failed/error test cases.) Tj
+1 0 0 1 54 710 Tm (3. Extract:) Tj
+1 0 0 1 54 696 Tm (   - duration) Tj
+1 0 0 1 54 682 Tm (   - traceback) Tj
+1 0 0 1 54 668 Tm (   - captured logs) Tj
+1 0 0 1 54 654 Tm (4. Classify each failure using fixed rules.) Tj
+1 0 0 1 54 640 Tm (5. Show results in a table dashboard with filters.) Tj
+1 0 0 1 54 626 Tm (6. Show one detailed page per failure.) Tj
+1 0 0 1 54 612 Tm (7. Export full analysis JSON.) Tj
+1 0 0 1 54 598 Tm (8. Export one-failure JSON.) Tj
+1 0 0 1 54 584 Tm (9. Includes sample reports and unit tests.) Tj
+1 0 0 1 54 570 Tm () Tj
+1 0 0 1 54 556 Tm (---) Tj
+1 0 0 1 54 542 Tm () Tj
+1 0 0 1 54 528 Tm (## 4. Libraries Used \(and Why\)) Tj
+1 0 0 1 54 514 Tm () Tj
+1 0 0 1 54 500 Tm (### 4.1 Flask) Tj
+1 0 0 1 54 486 Tm (File dependency: `Flask==3.0.3`) Tj
+1 0 0 1 54 472 Tm () Tj
+1 0 0 1 54 458 Tm (Why:) Tj
+1 0 0 1 54 444 Tm (- Builds the web app.) Tj
+1 0 0 1 54 430 Tm (- Creates routes like `/upload`, `/results/...`.) Tj
+1 0 0 1 54 416 Tm (- Renders HTML templates.) Tj
+1 0 0 1 54 402 Tm () Tj
+1 0 0 1 54 388 Tm (In simple words:) Tj
+1 0 0 1 54 374 Tm (Flask is the **shopkeeper** that receives requests and sends pages.) Tj
+1 0 0 1 54 360 Tm () Tj
+1 0 0 1 54 346 Tm (### 4.2 BeautifulSoup) Tj
+1 0 0 1 54 332 Tm (File dependency: `beautifulsoup4==4.12.3`) Tj
+1 0 0 1 54 318 Tm () Tj
+1 0 0 1 54 304 Tm (Why:) Tj
+1 0 0 1 54 290 Tm (- Reads and navigates HTML report files.) Tj
+1 0 0 1 54 276 Tm (- Finds tags like `<tr>`, `<div class="traceback">`, etc.) Tj
+1 0 0 1 54 262 Tm () Tj
+1 0 0 1 54 248 Tm (In simple words:) Tj
+1 0 0 1 54 234 Tm (BeautifulSoup is the **magnifying glass** used to inspect the HTML page.) Tj
+1 0 0 1 54 220 Tm () Tj
+1 0 0 1 54 206 Tm (### 4.3 pytest) Tj
+1 0 0 1 54 192 Tm (File dependency: `pytest==8.3.2`) Tj
+1 0 0 1 54 178 Tm () Tj
+1 0 0 1 54 164 Tm (Why:) Tj
+1 0 0 1 54 150 Tm (- Runs automated unit tests.) Tj
+1 0 0 1 54 136 Tm (- Verifies parser and classifier work correctly.) Tj
+1 0 0 1 54 122 Tm () Tj
+1 0 0 1 54 108 Tm (In simple words:) Tj
+1 0 0 1 54 94 Tm (pytest is the **teacher** checking whether our code answers are correct.) Tj
+1 0 0 1 54 80 Tm () Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 27 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2383 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 0 0 Tm
+1 0 0 1 54 738 Tm (### 4.4 Python Standard Library) Tj
+1 0 0 1 54 724 Tm (The project also uses built-in Python modules:) Tj
+1 0 0 1 54 710 Tm (- `dataclasses`: clean data objects) Tj
+1 0 0 1 54 696 Tm (- `uuid`: unique analysis IDs) Tj
+1 0 0 1 54 682 Tm (- `threading.Lock`: safe shared memory access) Tj
+1 0 0 1 54 668 Tm (- `re`: regex text matching for rules) Tj
+1 0 0 1 54 654 Tm () Tj
+1 0 0 1 54 640 Tm (---) Tj
+1 0 0 1 54 626 Tm () Tj
+1 0 0 1 54 612 Tm (## 5. Folder and File Tour) Tj
+1 0 0 1 54 598 Tm () Tj
+1 0 0 1 54 584 Tm (### Main files) Tj
+1 0 0 1 54 570 Tm (- `app.py`) Tj
+1 0 0 1 54 556 Tm (  - Web routes \(upload page, results page, details page, JSON exports\)) Tj
+1 0 0 1 54 542 Tm () Tj
+1 0 0 1 54 528 Tm (### Core package) Tj
+1 0 0 1 54 514 Tm (- `failed_test_analyzer/models.py`) Tj
+1 0 0 1 54 500 Tm (  - Data structures used everywhere) Tj
+1 0 0 1 54 486 Tm (- `failed_test_analyzer/parser.py`) Tj
+1 0 0 1 54 472 Tm (  - Reads report HTML and extracts failures) Tj
+1 0 0 1 54 458 Tm (- `failed_test_analyzer/classifier.py`) Tj
+1 0 0 1 54 444 Tm (  - Rule-based category + confidence) Tj
+1 0 0 1 54 430 Tm (- `failed_test_analyzer/analysis.py`) Tj
+1 0 0 1 54 416 Tm (  - Connects parser + classifier) Tj
+1 0 0 1 54 402 Tm (- `failed_test_analyzer/storage.py`) Tj
+1 0 0 1 54 388 Tm (  - Saves analysis in memory) Tj
+1 0 0 1 54 374 Tm () Tj
+1 0 0 1 54 360 Tm (### UI files) Tj
+1 0 0 1 54 346 Tm (- `templates/base.html`) Tj
+1 0 0 1 54 332 Tm (- `templates/upload.html`) Tj
+1 0 0 1 54 318 Tm (- `templates/results.html`) Tj
+1 0 0 1 54 304 Tm (- `templates/detail.html`) Tj
+1 0 0 1 54 290 Tm (- `static/style.css`) Tj
+1 0 0 1 54 276 Tm () Tj
+1 0 0 1 54 262 Tm (### Test files) Tj
+1 0 0 1 54 248 Tm (- `tests/test_parser.py`) Tj
+1 0 0 1 54 234 Tm (- `tests/test_classifier.py`) Tj
+1 0 0 1 54 220 Tm (- `tests/conftest.py`) Tj
+1 0 0 1 54 206 Tm () Tj
+1 0 0 1 54 192 Tm (### Sample input reports) Tj
+1 0 0 1 54 178 Tm (- `samples/pytest_report_sample_1.html`) Tj
+1 0 0 1 54 164 Tm (- `samples/pytest_report_sample_2.html`) Tj
+1 0 0 1 54 150 Tm (- `samples/report_assertion_failed.html`) Tj
+1 0 0 1 54 136 Tm (- `samples/report_ui_a_table_rows.html`) Tj
+1 0 0 1 54 122 Tm (- `samples/report_ui_b_card_layout.html`) Tj
+1 0 0 1 54 108 Tm (- `samples/report_ui_c_mixed_tables_tabs.html`) Tj
+1 0 0 1 54 94 Tm () Tj
+1 0 0 1 54 80 Tm (---) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 27 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 2186 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 0 0 Tm
+1 0 0 1 54 738 Tm () Tj
+1 0 0 1 54 724 Tm (## 6. Big Picture: How the App Works) Tj
+1 0 0 1 54 710 Tm () Tj
+1 0 0 1 54 696 Tm (Think of a factory line:) Tj
+1 0 0 1 54 682 Tm () Tj
+1 0 0 1 54 668 Tm (1. User uploads report.) Tj
+1 0 0 1 54 654 Tm (2. Parser reads report and picks failures.) Tj
+1 0 0 1 54 640 Tm (3. Classifier labels each failure type.) Tj
+1 0 0 1 54 626 Tm (4. Store keeps result in memory.) Tj
+1 0 0 1 54 612 Tm (5. Dashboard shows all failures.) Tj
+1 0 0 1 54 598 Tm (6. User opens details or downloads JSON.) Tj
+1 0 0 1 54 584 Tm () Tj
+1 0 0 1 54 570 Tm (That is the full flow.) Tj
+1 0 0 1 54 556 Tm () Tj
+1 0 0 1 54 542 Tm (---) Tj
+1 0 0 1 54 528 Tm () Tj
+1 0 0 1 54 514 Tm (## 7. Web Routes Explained \(Very Clearly\)) Tj
+1 0 0 1 54 500 Tm () Tj
+1 0 0 1 54 486 Tm (All routes are in `app.py`.) Tj
+1 0 0 1 54 472 Tm () Tj
+1 0 0 1 54 458 Tm (### `GET /`) Tj
+1 0 0 1 54 444 Tm (- Opens upload page.) Tj
+1 0 0 1 54 430 Tm (- Shows file chooser.) Tj
+1 0 0 1 54 416 Tm () Tj
+1 0 0 1 54 402 Tm (### `POST /upload`) Tj
+1 0 0 1 54 388 Tm (- Receives uploaded HTML file.) Tj
+1 0 0 1 54 374 Tm (- Decodes text from file bytes.) Tj
+1 0 0 1 54 360 Tm (- Runs `analyze_pytest_html\(...\)`.) Tj
+1 0 0 1 54 346 Tm (- Saves report in memory store.) Tj
+1 0 0 1 54 332 Tm (- Redirects to `/results/<analysis_id>`.) Tj
+1 0 0 1 54 318 Tm () Tj
+1 0 0 1 54 304 Tm (### `GET /results/<analysis_id>`) Tj
+1 0 0 1 54 290 Tm (- Loads saved analysis.) Tj
+1 0 0 1 54 276 Tm (- Builds category and status filter options.) Tj
+1 0 0 1 54 262 Tm (- Renders results table page.) Tj
+1 0 0 1 54 248 Tm () Tj
+1 0 0 1 54 234 Tm (### `GET /results/<analysis_id>/failure/<failure_id>`) Tj
+1 0 0 1 54 220 Tm (- Opens detail page for one failure.) Tj
+1 0 0 1 54 206 Tm (- Shows traceback and logs.) Tj
+1 0 0 1 54 192 Tm () Tj
+1 0 0 1 54 178 Tm (### `GET /results/<analysis_id>/export.json`) Tj
+1 0 0 1 54 164 Tm (- Returns full analysis JSON.) Tj
+1 0 0 1 54 150 Tm () Tj
+1 0 0 1 54 136 Tm (### `GET /results/<analysis_id>/failure/<failure_id>.json`) Tj
+1 0 0 1 54 122 Tm (- Returns one failure JSON.) Tj
+1 0 0 1 54 108 Tm () Tj
+1 0 0 1 54 94 Tm (---) Tj
+1 0 0 1 54 80 Tm () Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 27 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 2001 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 0 0 Tm
+1 0 0 1 54 738 Tm (## 8. Data Models \(Like Small Boxes of Data\)) Tj
+1 0 0 1 54 724 Tm () Tj
+1 0 0 1 54 710 Tm (In `models.py`, we have 4 dataclasses.) Tj
+1 0 0 1 54 696 Tm () Tj
+1 0 0 1 54 682 Tm (### 8.1 `ParsedFailure`) Tj
+1 0 0 1 54 668 Tm (Stores raw extracted failure info:) Tj
+1 0 0 1 54 654 Tm (- `failure_id`) Tj
+1 0 0 1 54 640 Tm (- `status`) Tj
+1 0 0 1 54 626 Tm (- `test_name`) Tj
+1 0 0 1 54 612 Tm (- `duration_seconds`) Tj
+1 0 0 1 54 598 Tm (- `traceback`) Tj
+1 0 0 1 54 584 Tm (- `captured_logs`) Tj
+1 0 0 1 54 570 Tm (- `raw_snippet`) Tj
+1 0 0 1 54 556 Tm () Tj
+1 0 0 1 54 542 Tm (### 8.2 `ClassificationResult`) Tj
+1 0 0 1 54 528 Tm (Stores classification result:) Tj
+1 0 0 1 54 514 Tm (- `category`) Tj
+1 0 0 1 54 500 Tm (- `confidence`) Tj
+1 0 0 1 54 486 Tm (- `matched_rules`) Tj
+1 0 0 1 54 472 Tm () Tj
+1 0 0 1 54 458 Tm (### 8.3 `FailureAnalysis`) Tj
+1 0 0 1 54 444 Tm (Combines:) Tj
+1 0 0 1 54 430 Tm (- one `ParsedFailure`) Tj
+1 0 0 1 54 416 Tm (- one `ClassificationResult`) Tj
+1 0 0 1 54 402 Tm () Tj
+1 0 0 1 54 388 Tm (### 8.4 `AnalysisReport`) Tj
+1 0 0 1 54 374 Tm (Top-level object:) Tj
+1 0 0 1 54 360 Tm (- `analysis_id`) Tj
+1 0 0 1 54 346 Tm (- `source_filename`) Tj
+1 0 0 1 54 332 Tm (- `total_tests_seen`) Tj
+1 0 0 1 54 318 Tm (- `total_failures`) Tj
+1 0 0 1 54 304 Tm (- list of `FailureAnalysis`) Tj
+1 0 0 1 54 290 Tm () Tj
+1 0 0 1 54 276 Tm (All have `to_dict\(\)` so they can become JSON.) Tj
+1 0 0 1 54 262 Tm () Tj
+1 0 0 1 54 248 Tm (---) Tj
+1 0 0 1 54 234 Tm () Tj
+1 0 0 1 54 220 Tm (## 9. Parser Deep Explanation \(Most Important Part\)) Tj
+1 0 0 1 54 206 Tm () Tj
+1 0 0 1 54 192 Tm (Parser file: `failed_test_analyzer/parser.py`) Tj
+1 0 0 1 54 178 Tm () Tj
+1 0 0 1 54 164 Tm (Main function:) Tj
+1 0 0 1 54 150 Tm (- `parse_pytest_html_report\(html_content\)`) Tj
+1 0 0 1 54 136 Tm () Tj
+1 0 0 1 54 122 Tm (It returns:) Tj
+1 0 0 1 54 108 Tm (- list of failures) Tj
+1 0 0 1 54 94 Tm (- total tests seen) Tj
+1 0 0 1 54 80 Tm () Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 27 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 2227 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 0 0 Tm
+1 0 0 1 54 738 Tm (### 9.1 Why parsing is hard) Tj
+1 0 0 1 54 724 Tm (Different reports can have different HTML layouts.) Tj
+1 0 0 1 54 710 Tm (Some keep details in table rows.) Tj
+1 0 0 1 54 696 Tm (Some keep details in separate cards.) Tj
+1 0 0 1 54 682 Tm (Some keep details in tabs and anchor blocks.) Tj
+1 0 0 1 54 668 Tm () Tj
+1 0 0 1 54 654 Tm (So parser must support many patterns.) Tj
+1 0 0 1 54 640 Tm () Tj
+1 0 0 1 54 626 Tm (### 9.2 Status normalization) Tj
+1 0 0 1 54 612 Tm (Function: `_normalize_status\(raw\)`) Tj
+1 0 0 1 54 598 Tm () Tj
+1 0 0 1 54 584 Tm (Converts many words into standard words:) Tj
+1 0 0 1 54 570 Tm (- fail/failed -> `failed`) Tj
+1 0 0 1 54 556 Tm (- err/error -> `error`) Tj
+1 0 0 1 54 542 Tm (- pass/passed -> `passed`) Tj
+1 0 0 1 54 528 Tm (- skip/skipped -> `skipped`) Tj
+1 0 0 1 54 514 Tm () Tj
+1 0 0 1 54 500 Tm (This keeps logic clean.) Tj
+1 0 0 1 54 486 Tm () Tj
+1 0 0 1 54 472 Tm (### 9.3 Duration parsing) Tj
+1 0 0 1 54 458 Tm (Function: `_parse_duration\(text\)`) Tj
+1 0 0 1 54 444 Tm () Tj
+1 0 0 1 54 430 Tm (Handles:) Tj
+1 0 0 1 54 416 Tm (- `12.02`) Tj
+1 0 0 1 54 402 Tm (- `12.02s`) Tj
+1 0 0 1 54 388 Tm (- `300ms`) Tj
+1 0 0 1 54 374 Tm () Tj
+1 0 0 1 54 360 Tm (Returns seconds as float.) Tj
+1 0 0 1 54 346 Tm () Tj
+1 0 0 1 54 332 Tm (### 9.4 Text collection helper) Tj
+1 0 0 1 54 318 Tm (Function: `_text_from_candidates\(container, selectors\)`) Tj
+1 0 0 1 54 304 Tm () Tj
+1 0 0 1 54 290 Tm (Given CSS selectors, it:) Tj
+1 0 0 1 54 276 Tm (- finds matching nodes) Tj
+1 0 0 1 54 262 Tm (- gets clean text) Tj
+1 0 0 1 54 248 Tm (- avoids duplicates) Tj
+1 0 0 1 54 234 Tm (- joins into one string) Tj
+1 0 0 1 54 220 Tm () Tj
+1 0 0 1 54 206 Tm (### 9.5 Traceback and logs split helper) Tj
+1 0 0 1 54 192 Tm (Function: `_split_traceback_and_logs\(detail_text\)`) Tj
+1 0 0 1 54 178 Tm () Tj
+1 0 0 1 54 164 Tm (Some reports put traceback + logs in one block.) Tj
+1 0 0 1 54 150 Tm (This function checks for `LOG:` marker and splits into:) Tj
+1 0 0 1 54 136 Tm (- traceback part) Tj
+1 0 0 1 54 122 Tm (- logs part) Tj
+1 0 0 1 54 108 Tm () Tj
+1 0 0 1 54 94 Tm (### 9.6 Row status detection) Tj
+1 0 0 1 54 80 Tm (Function: `_status_from_row\(row\)`) Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 27 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 2397 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 0 0 Tm
+1 0 0 1 54 738 Tm () Tj
+1 0 0 1 54 724 Tm (It checks:) Tj
+1 0 0 1 54 710 Tm (- row CSS classes \(`failed`, `error`\)) Tj
+1 0 0 1 54 696 Tm (- status text in table cells) Tj
+1 0 0 1 54 682 Tm (- status badges \(`PASS`, `FAIL`, `ERROR`\)) Tj
+1 0 0 1 54 668 Tm () Tj
+1 0 0 1 54 654 Tm (It also ignores header rows that have no `<td>`.) Tj
+1 0 0 1 54 640 Tm () Tj
+1 0 0 1 54 626 Tm (### 9.7 Layouts currently supported) Tj
+1 0 0 1 54 612 Tm () Tj
+1 0 0 1 54 598 Tm (#### Layout A: standard pytest row + detail sibling rows) Tj
+1 0 0 1 54 584 Tm (- failure in `<tr class="failed">`/`<tr class="error">`) Tj
+1 0 0 1 54 570 Tm (- details in nearby rows or `pre` blocks) Tj
+1 0 0 1 54 556 Tm () Tj
+1 0 0 1 54 542 Tm (#### Layout B: detached detail blocks with `data-test`) Tj
+1 0 0 1 54 528 Tm (- traceback/log sections outside main table) Tj
+1 0 0 1 54 514 Tm (- linked using matching test name keys) Tj
+1 0 0 1 54 500 Tm () Tj
+1 0 0 1 54 486 Tm (#### Layout C: card layout \(`data-nodeid`\)) Tj
+1 0 0 1 54 472 Tm (- summary in grid) Tj
+1 0 0 1 54 458 Tm (- details in `.card[data-nodeid]`) Tj
+1 0 0 1 54 444 Tm (- `.mono` blocks inside card) Tj
+1 0 0 1 54 430 Tm () Tj
+1 0 0 1 54 416 Tm (#### Layout D: mixed table + tab anchors) Tj
+1 0 0 1 54 402 Tm (- result rows have links like `href="#tc2"`) Tj
+1 0 0 1 54 388 Tm (- full details in `<div id="tc2" class="mono">...`) Tj
+1 0 0 1 54 374 Tm () Tj
+1 0 0 1 54 360 Tm (#### Layout E: data-status grid fallback) Tj
+1 0 0 1 54 346 Tm (- if no failures parsed from tables, uses `[data-status]` blocks) Tj
+1 0 0 1 54 332 Tm () Tj
+1 0 0 1 54 318 Tm (### 9.8 Final parser output) Tj
+1 0 0 1 54 304 Tm (For every failure row found, parser creates a `ParsedFailure` object.) Tj
+1 0 0 1 54 290 Tm () Tj
+1 0 0 1 54 276 Tm (---) Tj
+1 0 0 1 54 262 Tm () Tj
+1 0 0 1 54 248 Tm (## 10. Classifier Deep Explanation) Tj
+1 0 0 1 54 234 Tm () Tj
+1 0 0 1 54 220 Tm (Classifier file: `failed_test_analyzer/classifier.py`) Tj
+1 0 0 1 54 206 Tm () Tj
+1 0 0 1 54 192 Tm (Main function:) Tj
+1 0 0 1 54 178 Tm (- `classify_failure\(failure\)`) Tj
+1 0 0 1 54 164 Tm () Tj
+1 0 0 1 54 150 Tm (It uses deterministic rules \(regex patterns\).) Tj
+1 0 0 1 54 136 Tm (No machine learning model is used.) Tj
+1 0 0 1 54 122 Tm () Tj
+1 0 0 1 54 108 Tm (### 10.1 Categories supported) Tj
+1 0 0 1 54 94 Tm (- `UI_LOCATOR`) Tj
+1 0 0 1 54 80 Tm (- `UI_TIMEOUT`) Tj
+ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 27 0 R >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 2223 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 0 0 Tm
+1 0 0 1 54 738 Tm (- `UI_STALE`) Tj
+1 0 0 1 54 724 Tm (- `UI_INTERACTABILITY`) Tj
+1 0 0 1 54 710 Tm (- `ASSERTION_FAILURE`) Tj
+1 0 0 1 54 696 Tm (- `API_FAILURE`) Tj
+1 0 0 1 54 682 Tm (- `AUTH_SESSION`) Tj
+1 0 0 1 54 668 Tm (- `ENVIRONMENT`) Tj
+1 0 0 1 54 654 Tm (- `TEST_DATA`) Tj
+1 0 0 1 54 640 Tm (- `FLAKY_SUSPECT`) Tj
+1 0 0 1 54 626 Tm (- `UNKNOWN`) Tj
+1 0 0 1 54 612 Tm () Tj
+1 0 0 1 54 598 Tm (### 10.2 Rule format) Tj
+1 0 0 1 54 584 Tm (Each rule has:) Tj
+1 0 0 1 54 570 Tm (- category) Tj
+1 0 0 1 54 556 Tm (- base confidence) Tj
+1 0 0 1 54 542 Tm (- positive patterns) Tj
+1 0 0 1 54 528 Tm (- negative patterns \(optional\)) Tj
+1 0 0 1 54 514 Tm () Tj
+1 0 0 1 54 500 Tm (### 10.3 How it decides) Tj
+1 0 0 1 54 486 Tm (1. Build searchable text from traceback/logs/raw snippet/status.) Tj
+1 0 0 1 54 472 Tm (2. First do special auth check for `401`, `403`, `token expired`, etc.) Tj
+1 0 0 1 54 458 Tm (3. Go through rules in order.) Tj
+1 0 0 1 54 444 Tm (4. First matching rule wins.) Tj
+1 0 0 1 54 430 Tm (5. Apply special confidence adjustments.) Tj
+1 0 0 1 54 416 Tm (6. If nothing matches and duration is very high \(>120s\), mark flaky suspect.) Tj
+1 0 0 1 54 402 Tm (7. Else mark unknown.) Tj
+1 0 0 1 54 388 Tm () Tj
+1 0 0 1 54 374 Tm (### 10.4 Why confidence is deterministic) Tj
+1 0 0 1 54 360 Tm (Confidence is set by rule values and some adjustments.) Tj
+1 0 0 1 54 346 Tm (So same input always gives same output.) Tj
+1 0 0 1 54 332 Tm () Tj
+1 0 0 1 54 318 Tm (---) Tj
+1 0 0 1 54 304 Tm () Tj
+1 0 0 1 54 290 Tm (## 11. Analysis Orchestrator) Tj
+1 0 0 1 54 276 Tm () Tj
+1 0 0 1 54 262 Tm (File: `failed_test_analyzer/analysis.py`) Tj
+1 0 0 1 54 248 Tm () Tj
+1 0 0 1 54 234 Tm (Function: `analyze_pytest_html\(html_content, source_filename\)`) Tj
+1 0 0 1 54 220 Tm () Tj
+1 0 0 1 54 206 Tm (It does three steps:) Tj
+1 0 0 1 54 192 Tm (1. parse failures) Tj
+1 0 0 1 54 178 Tm (2. classify each failure) Tj
+1 0 0 1 54 164 Tm (3. return one `AnalysisReport`) Tj
+1 0 0 1 54 150 Tm () Tj
+1 0 0 1 54 136 Tm (It also generates unique `analysis_id` using UUID.) Tj
+1 0 0 1 54 122 Tm () Tj
+1 0 0 1 54 108 Tm (---) Tj
+1 0 0 1 54 94 Tm () Tj
+1 0 0 1 54 80 Tm (## 12. Storage Explained) Tj
+ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 27 0 R >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 2036 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 0 0 Tm
+1 0 0 1 54 738 Tm () Tj
+1 0 0 1 54 724 Tm (File: `failed_test_analyzer/storage.py`) Tj
+1 0 0 1 54 710 Tm () Tj
+1 0 0 1 54 696 Tm (Class: `InMemoryAnalysisStore`) Tj
+1 0 0 1 54 682 Tm () Tj
+1 0 0 1 54 668 Tm (It stores reports in a dictionary in RAM.) Tj
+1 0 0 1 54 654 Tm (- key: `analysis_id`) Tj
+1 0 0 1 54 640 Tm (- value: `AnalysisReport`) Tj
+1 0 0 1 54 626 Tm () Tj
+1 0 0 1 54 612 Tm (Uses `threading.Lock` for safe access.) Tj
+1 0 0 1 54 598 Tm () Tj
+1 0 0 1 54 584 Tm (Important limitation:) Tj
+1 0 0 1 54 570 Tm (- Data disappears when app restarts.) Tj
+1 0 0 1 54 556 Tm () Tj
+1 0 0 1 54 542 Tm (---) Tj
+1 0 0 1 54 528 Tm () Tj
+1 0 0 1 54 514 Tm (## 13. Frontend Pages Explained) Tj
+1 0 0 1 54 500 Tm () Tj
+1 0 0 1 54 486 Tm (### 13.1 `upload.html`) Tj
+1 0 0 1 54 472 Tm (- File input + submit button.) Tj
+1 0 0 1 54 458 Tm (- User picks report HTML and uploads.) Tj
+1 0 0 1 54 444 Tm () Tj
+1 0 0 1 54 430 Tm (### 13.2 `results.html`) Tj
+1 0 0 1 54 416 Tm (- Shows summary numbers.) Tj
+1 0 0 1 54 402 Tm (- Displays failure table.) Tj
+1 0 0 1 54 388 Tm (- Adds client-side filter controls.) Tj
+1 0 0 1 54 374 Tm () Tj
+1 0 0 1 54 360 Tm (Filters:) Tj
+1 0 0 1 54 346 Tm (- Category) Tj
+1 0 0 1 54 332 Tm (- Status) Tj
+1 0 0 1 54 318 Tm (- Min confidence) Tj
+1 0 0 1 54 304 Tm (- Test name search) Tj
+1 0 0 1 54 290 Tm () Tj
+1 0 0 1 54 276 Tm (Filtering is done with plain JavaScript by hiding/showing rows.) Tj
+1 0 0 1 54 262 Tm () Tj
+1 0 0 1 54 248 Tm (### 13.3 `detail.html`) Tj
+1 0 0 1 54 234 Tm (- Shows one failure.) Tj
+1 0 0 1 54 220 Tm (- Displays full traceback and full captured logs.) Tj
+1 0 0 1 54 206 Tm (- Links to one-failure JSON export.) Tj
+1 0 0 1 54 192 Tm () Tj
+1 0 0 1 54 178 Tm (### 13.4 `style.css`) Tj
+1 0 0 1 54 164 Tm (- Basic styling for cards, table, forms, and code blocks.) Tj
+1 0 0 1 54 150 Tm () Tj
+1 0 0 1 54 136 Tm (---) Tj
+1 0 0 1 54 122 Tm () Tj
+1 0 0 1 54 108 Tm (## 14. JSON Output Structure) Tj
+1 0 0 1 54 94 Tm () Tj
+1 0 0 1 54 80 Tm (### 14.1 Full export) Tj
+ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 27 0 R >> >> /Contents 22 0 R >>
+endobj
+22 0 obj
+<< /Length 2127 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 0 0 Tm
+1 0 0 1 54 738 Tm (Route:) Tj
+1 0 0 1 54 724 Tm (- `/results/<analysis_id>/export.json`) Tj
+1 0 0 1 54 710 Tm () Tj
+1 0 0 1 54 696 Tm (Contains:) Tj
+1 0 0 1 54 682 Tm (- report metadata) Tj
+1 0 0 1 54 668 Tm (- full failure list) Tj
+1 0 0 1 54 654 Tm (- each failure + its classification) Tj
+1 0 0 1 54 640 Tm () Tj
+1 0 0 1 54 626 Tm (### 14.2 Single failure export) Tj
+1 0 0 1 54 612 Tm (Route:) Tj
+1 0 0 1 54 598 Tm (- `/results/<analysis_id>/failure/<failure_id>.json`) Tj
+1 0 0 1 54 584 Tm () Tj
+1 0 0 1 54 570 Tm (Contains:) Tj
+1 0 0 1 54 556 Tm (- report identifiers) Tj
+1 0 0 1 54 542 Tm (- one failure analysis object) Tj
+1 0 0 1 54 528 Tm () Tj
+1 0 0 1 54 514 Tm (---) Tj
+1 0 0 1 54 500 Tm () Tj
+1 0 0 1 54 486 Tm (## 15. Testing \(How We Prove It Works\)) Tj
+1 0 0 1 54 472 Tm () Tj
+1 0 0 1 54 458 Tm (### 15.1 Parser tests) Tj
+1 0 0 1 54 444 Tm (In `tests/test_parser.py`, tests verify:) Tj
+1 0 0 1 54 430 Tm (- standard layout parsing) Tj
+1 0 0 1 54 416 Tm (- data-test detail extraction) Tj
+1 0 0 1 54 402 Tm (- UI B card layout parsing) Tj
+1 0 0 1 54 388 Tm (- UI C mixed tab/table parsing) Tj
+1 0 0 1 54 374 Tm (- durations and totals) Tj
+1 0 0 1 54 360 Tm () Tj
+1 0 0 1 54 346 Tm (### 15.2 Classifier tests) Tj
+1 0 0 1 54 332 Tm (In `tests/test_classifier.py`, tests verify:) Tj
+1 0 0 1 54 318 Tm (- UI locator rule) Tj
+1 0 0 1 54 304 Tm (- API failure rule) Tj
+1 0 0 1 54 290 Tm (- auth precedence rule) Tj
+1 0 0 1 54 276 Tm (- flaky fallback rule) Tj
+1 0 0 1 54 262 Tm (- unknown fallback) Tj
+1 0 0 1 54 248 Tm () Tj
+1 0 0 1 54 234 Tm (### 15.3 Import reliability) Tj
+1 0 0 1 54 220 Tm (`tests/conftest.py` adds project root to `sys.path` so imports work reliably.) Tj
+1 0 0 1 54 206 Tm () Tj
+1 0 0 1 54 192 Tm (---) Tj
+1 0 0 1 54 178 Tm () Tj
+1 0 0 1 54 164 Tm (## 16. How to Run the Project) Tj
+1 0 0 1 54 150 Tm () Tj
+1 0 0 1 54 136 Tm (1. Open terminal in project folder.) Tj
+1 0 0 1 54 122 Tm (2. Create virtual environment:) Tj
+1 0 0 1 54 108 Tm (   - `python3 -m venv .venv`) Tj
+1 0 0 1 54 94 Tm (3. Activate it:) Tj
+1 0 0 1 54 80 Tm (   - `source .venv/bin/activate`) Tj
+ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 27 0 R >> >> /Contents 24 0 R >>
+endobj
+24 0 obj
+<< /Length 2372 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 0 0 Tm
+1 0 0 1 54 738 Tm (4. Install dependencies:) Tj
+1 0 0 1 54 724 Tm (   - `pip install -r requirements.txt`) Tj
+1 0 0 1 54 710 Tm (5. Run app:) Tj
+1 0 0 1 54 696 Tm (   - `flask --app app.py run`) Tj
+1 0 0 1 54 682 Tm (6. Open browser:) Tj
+1 0 0 1 54 668 Tm (   - `http://127.0.0.1:5000`) Tj
+1 0 0 1 54 654 Tm () Tj
+1 0 0 1 54 640 Tm (---) Tj
+1 0 0 1 54 626 Tm () Tj
+1 0 0 1 54 612 Tm (## 17. How to Run Tests) Tj
+1 0 0 1 54 598 Tm () Tj
+1 0 0 1 54 584 Tm (- `pytest -q`) Tj
+1 0 0 1 54 570 Tm () Tj
+1 0 0 1 54 556 Tm (If pytest import errors happen, make sure you run from project root and venv is active.) Tj
+1 0 0 1 54 542 Tm () Tj
+1 0 0 1 54 528 Tm (---) Tj
+1 0 0 1 54 514 Tm () Tj
+1 0 0 1 54 500 Tm (## 18. Real-Life Example Walkthrough) Tj
+1 0 0 1 54 486 Tm () Tj
+1 0 0 1 54 472 Tm (Suppose you upload a report with this failure:) Tj
+1 0 0 1 54 458 Tm (- test: `tests/test_cart.py::test_click_checkout`) Tj
+1 0 0 1 54 444 Tm (- traceback includes `ElementClickInterceptedException`) Tj
+1 0 0 1 54 430 Tm (- logs show retries) Tj
+1 0 0 1 54 416 Tm () Tj
+1 0 0 1 54 402 Tm (What app does:) Tj
+1 0 0 1 54 388 Tm (1. Parser sees status `FAIL` -> normalized to `failed`.) Tj
+1 0 0 1 54 374 Tm (2. Parser extracts traceback and logs from detail section.) Tj
+1 0 0 1 54 360 Tm (3. Classifier sees `click intercepted` pattern.) Tj
+1 0 0 1 54 346 Tm (4. Category becomes `UI_INTERACTABILITY`.) Tj
+1 0 0 1 54 332 Tm (5. Confidence becomes high \(rule-based\).) Tj
+1 0 0 1 54 318 Tm (6. Dashboard row shows this failure.) Tj
+1 0 0 1 54 304 Tm (7. Detail page shows full traceback/logs.) Tj
+1 0 0 1 54 290 Tm (8. JSON export includes same information.) Tj
+1 0 0 1 54 276 Tm () Tj
+1 0 0 1 54 262 Tm (---) Tj
+1 0 0 1 54 248 Tm () Tj
+1 0 0 1 54 234 Tm (## 19. Current Limitations \(Honest Section\)) Tj
+1 0 0 1 54 220 Tm () Tj
+1 0 0 1 54 206 Tm (1. Storage is only in memory.) Tj
+1 0 0 1 54 192 Tm (2. No user login/auth system.) Tj
+1 0 0 1 54 178 Tm (3. Very unusual custom report HTML may still need new parser selectors.) Tj
+1 0 0 1 54 164 Tm (4. Confidence is not ML probability; it is fixed rule confidence.) Tj
+1 0 0 1 54 150 Tm () Tj
+1 0 0 1 54 136 Tm (---) Tj
+1 0 0 1 54 122 Tm () Tj
+1 0 0 1 54 108 Tm (## 20. How to Improve in Future) Tj
+1 0 0 1 54 94 Tm () Tj
+1 0 0 1 54 80 Tm (1. Add database \(SQLite/PostgreSQL\) for persistent history.) Tj
+ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 27 0 R >> >> /Contents 26 0 R >>
+endobj
+26 0 obj
+<< /Length 1807 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 0 0 Tm
+1 0 0 1 54 738 Tm (2. Add CSV and Excel export.) Tj
+1 0 0 1 54 724 Tm (3. Add trend dashboard across multiple runs.) Tj
+1 0 0 1 54 710 Tm (4. Add ownership mapping \(which team owns which failure\).) Tj
+1 0 0 1 54 696 Tm (5. Add smarter scoring using weighted rule hits.) Tj
+1 0 0 1 54 682 Tm () Tj
+1 0 0 1 54 668 Tm (---) Tj
+1 0 0 1 54 654 Tm () Tj
+1 0 0 1 54 640 Tm (## 21. Quick Glossary) Tj
+1 0 0 1 54 626 Tm () Tj
+1 0 0 1 54 612 Tm (- **pytest**: Python testing framework.) Tj
+1 0 0 1 54 598 Tm (- **pytest-html report**: HTML file containing test run results.) Tj
+1 0 0 1 54 584 Tm (- **traceback**: error path showing where failure happened.) Tj
+1 0 0 1 54 570 Tm (- **log**: debug/info/warn/error text printed during test run.) Tj
+1 0 0 1 54 556 Tm (- **parser**: code that reads and extracts data from input text/HTML.) Tj
+1 0 0 1 54 542 Tm (- **classifier**: code that labels failure type.) Tj
+1 0 0 1 54 528 Tm (- **JSON**: structured text data format.) Tj
+1 0 0 1 54 514 Tm () Tj
+1 0 0 1 54 500 Tm (---) Tj
+1 0 0 1 54 486 Tm () Tj
+1 0 0 1 54 472 Tm (## 22. Final Summary in One Paragraph) Tj
+1 0 0 1 54 458 Tm () Tj
+1 0 0 1 54 444 Tm (Failed Test Analyzer is a Python Flask web app that reads pytest HTML reports, extracts) Tj
+1 0 0 1 54 430 Tm (failed/error tests, parses traceback and logs even across multiple report layouts, classifies) Tj
+1 0 0 1 54 416 Tm (each failure into deterministic categories with confidence scores, and shows results in a) Tj
+1 0 0 1 54 402 Tm (filterable dashboard with detailed pages and JSON exports. The code is organized into clear) Tj
+1 0 0 1 54 388 Tm (modules \(parser, classifier, models, analysis, storage\), tested with pytest, and designed to be) Tj
+1 0 0 1 54 374 Tm ( easy to run and extend.) Tj
+1 0 0 1 54 360 Tm () Tj
+ET
+endstream
+endobj
+27 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 28
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000196 00000 n 
+0000000323 00000 n 
+0000002670 00000 n 
+0000002797 00000 n 
+0000005117 00000 n 
+0000005244 00000 n 
+0000007679 00000 n 
+0000007807 00000 n 
+0000010046 00000 n 
+0000010175 00000 n 
+0000012229 00000 n 
+0000012358 00000 n 
+0000014638 00000 n 
+0000014767 00000 n 
+0000017217 00000 n 
+0000017346 00000 n 
+0000019622 00000 n 
+0000019751 00000 n 
+0000021840 00000 n 
+0000021969 00000 n 
+0000024149 00000 n 
+0000024278 00000 n 
+0000026703 00000 n 
+0000026832 00000 n 
+0000028692 00000 n 
+trailer
+<< /Size 28 /Root 1 0 R >>
+startxref
+28763
+%%EOF
